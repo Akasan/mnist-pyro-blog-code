@@ -1,0 +1,55 @@
+[project]
+name = "mnist-pyro-blog-code"
+version = "0.1.0"
+description = "Pyroでディープラーニングモデルに『わからない！』を言わせる（MNIST編）の検証コード"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "torch>=2.5.0",
+    "torchvision>=0.20.0",
+    "pyro-ppl>=1.9.1",
+    "numpy>=1.26.0",
+    "matplotlib>=3.8.0",
+    "gradio>=5.0.0",
+    "pillow>=10.0.0",
+    "tqdm>=4.66.0",
+    "scikit-learn>=1.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+train-cnn = "mnist_pyro.train_cnn:main"
+train-bnn = "mnist_pyro.train_bnn:main"
+evaluate-models = "mnist_pyro.evaluate:main"
+mnist-ui = "mnist_pyro.app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mnist_pyro"]
+
+[tool.uv]
+package = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+torchvision = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
