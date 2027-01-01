@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+.env
+.python-version.bak
+
+# uv / packaging
+dist/
+build/
+*.egg-info/
+.eggs/
+uv.lock.bak
+
+# Data & models (do not commit)
+data/**
+!data/.gitkeep
+checkpoints/**
+!checkpoints/.gitkeep
+*.pt
+*.pth
+*.pkl
+
+# Evaluation outputs (keep directory, ignore contents)
+results/**
+!results/.gitkeep
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
+
+# Jupyter / caches
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Gradio / temp
+flagged/
+tmp/
+*.tmp
